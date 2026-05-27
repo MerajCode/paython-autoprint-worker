@@ -6,7 +6,8 @@ from .strategies import (
     WordConverterStrategy,
     ExcelConverterStrategy,
     PowerPointConverterStrategy,
-    TextConverterStrategy
+    TextConverterStrategy,
+    PdfConverterStrategy
 )
 
 class DocumentConverter(ABC):
@@ -42,7 +43,8 @@ class BaseDocumentConverter(DocumentConverter):
             WordConverterStrategy(),
             ExcelConverterStrategy(),
             PowerPointConverterStrategy(),
-            TextConverterStrategy()
+            TextConverterStrategy(),
+            PdfConverterStrategy()
         ]
 
     def _get_strategy(self, input_path: str) -> ConverterStrategy:

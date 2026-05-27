@@ -259,3 +259,18 @@ class TextConverterStrategy(ConverterStrategy):
             doc.close()
         except Exception as e:
             raise RuntimeError(f"Text to PDF conversion failed: {str(e)}") from e
+
+
+class PdfConverterStrategy(ConverterStrategy):
+    """
+    Strategy for files that are already PDF. Just copies the file to the output path.
+    """
+    def can_handle(self, extension: str) -> bool:
+        return extension == ".pdf"
+
+    def convert(self, input_path: str, output_path: str, progress_callback = None) -> None:
+        if progress_callback:
+            progress_callback(50, "Preparing PDF file")
+        if os.path.abspath(input_path) != os.path.abspath(output_path):
+            import shutil
+            shutil.copyfile(input_path, output_path)
